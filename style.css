@@ -1,0 +1,145 @@
+/* 1. СБРОС СТИЛЕЙ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/*  2. НАСТРОЙКА СТРАНИЦЫ (body)  */
+
+body {
+  /* Шрифт из style-guide.md */
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  
+  /* Фон страницы - Slate 300 */
+  background-color: hsl(212, 45%, 89%);
+  
+  /* Делаем страницу на всю высоту экрана */
+  min-height: 100vh;
+  
+  /* Центрируем содержимое с помощью Flexbox */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  /* Отступы, чтобы на мобильных не прилипало к краям */
+  padding: 20px;
+}
+
+
+/*  3. КОНТЕЙНЕР (обёртка для карточки) */
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/*  4. КАРТОЧКА (белый блок с QR-кодом) */
+
+.card {
+  /* Белый фон - White из style-guide.md */
+  background-color: hsl(0, 0%, 100%);
+  
+  /* Скруглённые углы */
+  border-radius: 20px;
+  
+  /* Внутренние отступы */
+  padding: 16px;
+  
+  /* Максимальная ширина карточки */
+  max-width: 320px;
+  
+  /* Выравнивание текста по центру */
+  text-align: center;
+  
+  /* Тень для карточки (мягкая) */
+  box-shadow: 0 25px 25px rgba(0, 0, 0, 0.05);
+}
+
+
+/*  5. КАРТИНКА QR-КОДА  */
+
+.qr-image {
+  /* Картинка занимает всю ширину карточки */
+  width: 100%;
+  
+  /* Скруглённые углы у картинки */
+  border-radius: 10px;
+  
+  /* Убираем пробел под картинкой */
+  display: block;
+  
+  /* Отступ снизу */
+  margin-bottom: 24px;
+}
+
+
+/*  6. ЗАГОЛОВОК  */
+
+.card-title {
+  /* Размер шрифта */
+  font-size: 22px;
+  
+  /* Жирность - 700 (из style-guide.md) */
+  font-weight: 700;
+  
+  /* Цвет текста - Slate 900 */
+  color: hsl(218, 44%, 22%);
+  
+  /* Межстрочный интервал */
+  line-height: 1.2;
+  
+  /* Отступ снизу */
+  margin-bottom: 16px;
+  
+  /* Боковые отступы внутри */
+  padding: 0 8px;
+}
+
+
+/*  7. ОПИСАНИЕ (текст под заголовком)  */
+
+.card-description {
+  /* Размер шрифта - 15px (из style-guide.md) */
+  font-size: 15px;
+  
+  /* Обычная жирность - 400 */
+  font-weight: 400;
+  
+  /* Цвет текста - Slate 500 */
+  color: hsl(216, 15%, 48%);
+  
+  /* Межстрочный интервал для читаемости */
+  line-height: 1.4;
+  
+  /* Боковые отступы */
+  padding: 0 8px;
+  
+  /* Отступ снизу */
+  margin-bottom: 16px;
+}
+
+
+/*  8. ФУТЕР (attribution)  */
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+  margin-top: 20px;
+  color: hsl(216, 15%, 48%);
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+  text-decoration: none;
+}
+
+.attribution a:hover {
+  text-decoration: underline;
+}
