@@ -1,4 +1,33 @@
-/* 1. СБРОС СТИЛЕЙ */
+:root {
+  /* Цвета */
+  --color-white: hsl(0, 0%, 100%);
+  --color-slate-300: hsl(212, 45%, 89%);
+  --color-slate-500: hsl(216, 15%, 48%);
+  --color-slate-900: hsl(218, 44%, 22%);
+  --color-link: hsl(228, 45%, 44%);
+  --color-link-hover: hsl(228, 60%, 35%);
+  
+  /* Размеры шрифтов */
+  --font-size-base: 0.9375rem;     /* 15px */
+  --font-size-title: 1.375rem;      /* 22px */
+  --font-size-small: 0.6875rem;     /* 11px */
+  
+  /* Отступы */
+  --spacing-xs: 0.5rem;    /* 8px */
+  --spacing-sm: 1rem;      /* 16px */
+  --spacing-md: 1.5rem;    /* 24px */
+  --spacing-lg: 1.25rem;   /* 20px */
+  
+  /* Размеры */
+  --card-max-width: 20rem;         /* 320px */
+  --border-radius-sm: 0.625rem;    /* 10px */
+  --border-radius-md: 1.25rem;     /* 20px */
+}
+
+
+/* ========================================
+   1. СБРОС СТИЛЕЙ
+   ======================================== */
 
 * {
   margin: 0;
@@ -7,15 +36,21 @@
 }
 
 
-/*  2. НАСТРОЙКА СТРАНИЦЫ (body)  */
+/* ========================================
+   2. НАСТРОЙКА СТРАНИЦЫ (body)
+   ======================================== */
+
+html {
+  font-size: 16px; /* Базовый размер для rem */
+}
 
 body {
   /* Шрифт из style-guide.md */
   font-family: 'Outfit', sans-serif;
-  font-size: 15px;
+  font-size: var(--font-size-base);
   
   /* Фон страницы - Slate 300 */
-  background-color: hsl(212, 45%, 89%);
+  background-color: var(--color-slate-300);
   
   /* Делаем страницу на всю высоту экрана */
   min-height: 100vh;
@@ -27,11 +62,13 @@ body {
   align-items: center;
   
   /* Отступы, чтобы на мобильных не прилипало к краям */
-  padding: 20px;
+  padding: var(--spacing-lg);
 }
 
 
-/*  3. КОНТЕЙНЕР (обёртка для карточки) */
+/* ========================================
+   3. КОНТЕЙНЕР (обёртка для карточки)
+   ======================================== */
 
 .container {
   display: flex;
@@ -40,107 +77,141 @@ body {
 }
 
 
-/*  4. КАРТОЧКА (белый блок с QR-кодом) */
+/* ========================================
+   4. КАРТОЧКА (белый блок с QR-кодом)
+   ======================================== */
 
 .card {
   /* Белый фон - White из style-guide.md */
-  background-color: hsl(0, 0%, 100%);
+  background-color: var(--color-white);
   
   /* Скруглённые углы */
-  border-radius: 20px;
+  border-radius: var(--border-radius-md);
   
   /* Внутренние отступы */
-  padding: 16px;
+  padding: 1rem;
   
   /* Максимальная ширина карточки */
-  max-width: 320px;
+  max-width: var(--card-max-width);
+  width: 100%;
   
   /* Выравнивание текста по центру */
   text-align: center;
   
   /* Тень для карточки (мягкая) */
-  box-shadow: 0 25px 25px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1.5625rem 1.5625rem rgba(0, 0, 0, 0.05);
 }
 
 
-/*  5. КАРТИНКА QR-КОДА  */
+/* ========================================
+   5. КАРТИНКА QR-КОДА
+   ======================================== */
 
 .qr-image {
   /* Картинка занимает всю ширину карточки */
   width: 100%;
   
   /* Скруглённые углы у картинки */
-  border-radius: 10px;
+  border-radius: var(--border-radius-sm);
   
   /* Убираем пробел под картинкой */
   display: block;
   
-  /* Отступ снизу */
-  margin-bottom: 24px;
+  /* Отступ снизу (логическое свойство) */
+  margin-block-end: var(--spacing-md);
 }
 
 
-/*  6. ЗАГОЛОВОК  */
+/* ========================================
+   6. ЗАГОЛОВОК
+   ======================================== */
 
 .card-title {
   /* Размер шрифта */
-  font-size: 22px;
+  font-size: var(--font-size-title);
   
   /* Жирность - 700 (из style-guide.md) */
   font-weight: 700;
   
   /* Цвет текста - Slate 900 */
-  color: hsl(218, 44%, 22%);
+  color: var(--color-slate-900);
   
   /* Межстрочный интервал */
   line-height: 1.2;
   
-  /* Отступ снизу */
-  margin-bottom: 16px;
+  /* Отступ снизу (логическое свойство) */
+  margin-block-end: var(--spacing-sm);
   
-  /* Боковые отступы внутри */
-  padding: 0 8px;
+  /* Боковые отступы внутри (логическое свойство) */
+  padding-inline: var(--spacing-xs);
 }
 
 
-/*  7. ОПИСАНИЕ (текст под заголовком)  */
+/* ========================================
+   7. ОПИСАНИЕ (текст под заголовком)
+   ======================================== */
 
 .card-description {
   /* Размер шрифта - 15px (из style-guide.md) */
-  font-size: 15px;
+  font-size: var(--font-size-base);
   
   /* Обычная жирность - 400 */
   font-weight: 400;
   
   /* Цвет текста - Slate 500 */
-  color: hsl(216, 15%, 48%);
+  color: var(--color-slate-500);
   
   /* Межстрочный интервал для читаемости */
   line-height: 1.4;
   
-  /* Боковые отступы */
-  padding: 0 8px;
+  /* Боковые отступы (логическое свойство) */
+  padding-inline: var(--spacing-xs);
   
-  /* Отступ снизу */
-  margin-bottom: 16px;
+  /* Отступ снизу (логическое свойство) */
+  margin-block-end: var(--spacing-sm);
 }
 
 
-/*  8. ФУТЕР (attribution)  */
+/* ========================================
+   8. ФУТЕР (attribution)
+   ======================================== */
 
 .attribution {
-  font-size: 11px;
+  font-size: var(--font-size-small);
   text-align: center;
-  margin-top: 20px;
-  color: hsl(216, 15%, 48%);
+  margin-block-start: var(--spacing-lg);
+  color: var(--color-slate-500);
 }
 
 .attribution a {
-  color: hsl(228, 45%, 44%);
+  color: var(--color-link);
   font-weight: 600;
   text-decoration: underline;
+  transition: all 0.3s ease;
 }
 
 .attribution a:hover {
+  color: var(--color-link-hover);
   text-decoration: none;
+}
+
+.attribution a:focus {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* ========================================
+   9. АДАПТИВНОСТЬ
+   ======================================== */
+
+@media (max-width: 23.4375rem) { /* 375px */
+  .card {
+    padding: 0.75rem;
+  }
+  
+  .card-title {
+    font-size: 1.125rem; /* 18px на маленьких экранах */
+  }
 }
