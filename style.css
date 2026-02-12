@@ -137,9 +137,10 @@ body {
 
 .attribution a {
   color: hsl(228, 45%, 44%);
-  text-decoration: none;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .attribution a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
